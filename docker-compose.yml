@@ -1,0 +1,11 @@
+version: "3.9"
+services:
+  api:
+    build: ./api
+    env_file: ./api/.env
+    ports: ["8080:8080"]
+    depends_on: []
+  app:
+    build: ./app
+    ports: ["5173:80"]
+    depends_on: ["api"]
